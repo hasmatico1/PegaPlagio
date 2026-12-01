@@ -41,6 +41,24 @@ COMO ABRIR (WINDOWS)
 1. Instale o Python em https://www.python.org/downloads/ (marque "Add Python to PATH").
 2. Dê dois cliques em iniciar.bat. Na primeira vez ele instala o componente de leitura de PDF.
 
+ABRIR NO VS CODE E MOSTRAR O REGISTRO DE ACESSOS (HTTP 200 OK)
+1. Instale o Python (python.org) e, no VS Code, a extensão "Python" (da Microsoft).
+2. Menu Arquivo > Abrir Pasta... e escolha a pasta PegaPlagio (a que contém o main.py).
+3. Menu Terminal > Novo Terminal. No terminal, digite uma vez:  pip install pypdf
+4. Rode o programa de um destes jeitos:
+   - no terminal:  python main.py   (se não funcionar no Windows, use:  py main.py)
+   - ou aperte F5 (Executar > Iniciar Depuração); a configuração "Pega Plágio (com registro HTTP no
+     terminal)" já vem pronta na pasta .vscode.
+5. A janela do Pega Plágio abre e o terminal fica visível ao lado. Escolha um arquivo (há exemplos na
+   pasta "exemplos") e clique em "Verificar plágio e referências". A cada acesso à internet o terminal escreve
+   uma linha, por exemplo:
+      [22:10:03] HTTP 200 OK - GET api.openalex.org/works?search="..." (312 ms)
+      [22:10:04] HTTP 200 OK - GET pt.wikipedia.org/w/api.php?action=query&... (95 ms)
+   HTTP 200 OK significa que o serviço respondeu normalmente. Também aparecem: HTTP 429 (limite de buscas),
+   HTTP 401/403 (chave recusada), SEM RESPOSTA (sem internet) e INTERNET conectada / sem conexao.
+   A chave do OpenAlex nunca é escrita no terminal (aparece como api_key=***).
+6. Para rodar sem esse registro:  python main.py --sem-log
+
 COMO ABRIR (LINUX / MAC)
    ./iniciar.sh      (no Linux pode ser preciso: sudo apt install python3-tk)
 

@@ -374,6 +374,8 @@ class App(tk.Tk):
 
     def _aplicar_rede(self, ok: bool) -> None:
         self._checando_rede = False
+        if self.online != ok:
+            rede.registrar_evento("INTERNET conectada" if ok else "INTERNET sem conexao")
         self.online = ok
         bg, fg = CORES["ok" if ok else "ruim"]
         self.banner.config(text=BANNER_ON if ok else BANNER_OFF, bg=bg, fg=fg, wraplength=self.winfo_width() - 40)
